@@ -1,7 +1,11 @@
 #pragma once
 
+#include <kcore/Concepts.hh>
 #include <kcore/Core.hh>
 #include <kcore/Log.hh>
+#include <kcore/io/FileSystem.hh>
+
+#include "Error.hh"
 
 namespace grain {
 
@@ -23,5 +27,7 @@ using kc::f64;
 using kc::Byte;
 using kc::Str;
 using kc::Uuid;
+
+using kc::Path;
 
 }  // namespace grain

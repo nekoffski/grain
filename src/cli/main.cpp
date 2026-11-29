@@ -1,3 +1,19 @@
-#include "core/Core.hh"
+#include "adapters/disk/DiskFileRepository.hh"
+#include "base/Base.hh"
 
-int main() { return 0; }
+using namespace grain;
+
+int main() {
+    log::init();
+
+    kc::FileSystem fs;
+    DiskFileRepository repo{fs};
+
+    log::info("Hello world");
+
+    for (const auto& item : repo.list("./")) {
+        log::info("Found file: {}", item.str());
+    }
+
+    return 0;
+}
