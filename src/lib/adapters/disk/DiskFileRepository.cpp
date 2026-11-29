@@ -40,7 +40,7 @@ std::vector<FileEntry> DiskFileRepository::list(
         result.push_back(
             FileEntry{
                 .name = chunks[0],
-                .extension = chunks[1],
+                .extension = chunks[1],  // todo: handle complex extensions
                 .location = std::move(location)
             }
         );

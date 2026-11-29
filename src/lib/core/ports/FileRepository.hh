@@ -3,7 +3,7 @@
 #include <vector>
 
 #include "base/Base.hh"
-#include "domain/Storage.hh"
+#include "core/domain/Storage.hh"
 
 namespace grain {
 

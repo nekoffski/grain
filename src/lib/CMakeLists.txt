@@ -2,10 +2,16 @@ add_library(grain STATIC
     # -- base
     "base/Error.cpp"
     # -- domain
-    "domain/Storage.cpp"
+    "core/domain/Storage.cpp"
+    "core/domain/Pipeline.cpp"
     # -- adapters
     "adapters/disk/DiskFileRepository.cpp"
+    # -- backends
+    "backends/cpu/CpuPipeline.cpp"
 )
 
+find_package(libraw)
+find_package(libjpeg-turbo)
+
 target_include_directories(grain PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-target_link_libraries(grain PUBLIC kcore::kcore)
+target_link_libraries(grain PUBLIC kcore::kcore libraw::libraw libjpeg-turbo::libjpeg-turbo)

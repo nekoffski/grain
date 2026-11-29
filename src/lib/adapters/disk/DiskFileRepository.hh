@@ -2,7 +2,7 @@
 
 #include <kcore/io/FileSystem.hh>
 
-#include "core/storage/FileRepository.hh"
+#include "core/ports/FileRepository.hh"
 
 namespace grain {
 

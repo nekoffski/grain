@@ -1,4 +1,5 @@
 #include "adapters/disk/DiskFileRepository.hh"
+#include "backends/cpu/CpuPipeline.hh"
 #include "base/Base.hh"
 
 using namespace grain;
@@ -11,9 +12,8 @@ int main() {
 
     log::info("Hello world");
 
-    for (const auto& item : repo.list("./")) {
-        log::info("Found file: {}", item.str());
-    }
+    CpuPipeline::Settings settings;
+    CpuPipeline pipeline{settings};
 
     return 0;
 }
