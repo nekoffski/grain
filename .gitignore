@@ -1,0 +1,32 @@
+# Build and local toolchain
+build/
+cmake-build-*/
+.grain/
+CMakeUserPresets.json
+compile_commands.json
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.cache/
+.agents/
+.codex/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Objects / binaries
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+*.out
+
+# Python
+__pycache__/
+.venv/
