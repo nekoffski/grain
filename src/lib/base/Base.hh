@@ -3,11 +3,14 @@
 #include <kcore/Concepts.hh>
 #include <kcore/Core.hh>
 #include <kcore/Log.hh>
+#include <kcore/Unwrap.hh>
 #include <kcore/io/FileSystem.hh>
 
 #include "Error.hh"
 
 namespace grain {
+
+using kc::unwrap;
 
 namespace log = kc::log;
 
@@ -28,6 +31,7 @@ using kc::Byte;
 using kc::Str;
 using kc::Uuid;
 
+using kc::Byte;
 using kc::Path;
 
 }  // namespace grain

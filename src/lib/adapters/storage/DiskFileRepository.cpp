@@ -48,4 +48,26 @@ std::vector<FileEntry> DiskFileRepository::list(
     return result;
 }
 
+Result<std::vector<Byte>> DiskFileRepository::read(
+    const Location& location
+) const {
+    if (location.type != LocationType::local) {
+        return Error::unexpected(
+            kc::ErrorCode::invalidArgument, "Expected local file path"
+        );
+    }
+    return m_fs.readBinary(Path{location.path});
+}
+
+Result<void> DiskFileRepository::write(
+    const Location& address, std::span<const Byte> data
+) const {
+    if (address.type != LocationType::local) {
+        return Error::unexpected(
+            kc::ErrorCode::invalidArgument, "Expected local file path"
+        );
+    }
+    return m_fs.writeFile(Path{address.path}, data);
+}
+
 }  // namespace grain

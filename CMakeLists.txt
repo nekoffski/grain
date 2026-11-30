@@ -29,6 +29,7 @@ endif()
 
 option(KCORE_BUILD_TESTS "Build kcore tests" OFF)
 option(KCORE_BUILD_SANDBOX "Build kcore sandbox" OFF)
+option(KCORE_ENABLE_PROFILING "Enable profiling instrumentation" ON)
 
 add_subdirectory(external/kcore)
 add_subdirectory(src/lib)

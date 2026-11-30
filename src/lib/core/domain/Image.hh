@@ -9,20 +9,27 @@ namespace grain {
 enum class ImageDataFormat { raw, rgb, srgb };
 
 struct Pixel {
-    float r;
-    float g;
-    float b;
+    f32 r;
+    f32 g;
+    f32 b;
 };
+
+using Pixels = std::vector<Pixel>;
 
 struct Raw {};
 
-using ImageData = std::variant<Pixel, Raw>;
+using ImageData = std::variant<Pixels, Raw>;
 
 struct Image {
     u32 width;
     u32 height;
     ImageDataFormat format;
     ImageData data;
+};
+
+class ImageDecoder : public kc::NonCopyable, public kc::NonMovable {
+   public:
+    virtual ~ImageDecoder() = default;
 };
 
 }  // namespace grain

@@ -11,6 +11,10 @@ class DiskFileRepository : public FileRepository {
     explicit DiskFileRepository(const kc::FileSystem& fs);
 
     std::vector<FileEntry> list(const std::string& address) const override;
+    Result<std::vector<Byte>> read(const Location& location) const override;
+    Result<void> write(
+        const Location& address, std::span<const Byte> data
+    ) const override;
 
    private:
     const kc::FileSystem& m_fs;
