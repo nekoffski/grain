@@ -4,6 +4,7 @@ add_library(grain STATIC
     # -- domain
     "core/domain/Storage.cpp"
     "core/domain/Pipeline.cpp"
+    "core/domain/Kernel.cpp"
     # -- adapters
     "adapters/storage/DiskFileRepository.cpp"
     "adapters/codecs/LibRawDecoder.cpp"
@@ -11,6 +12,7 @@ add_library(grain STATIC
     # -- backends
     "backends/cpu/CpuPipeline.cpp"
     "backends/cpu/operations/CpuExposure.cpp"
+    "backends/cpu/operations/CpuGaussianBlur.cpp"
 )
 
 find_package(libraw)

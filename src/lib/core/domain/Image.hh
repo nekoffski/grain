@@ -16,6 +16,12 @@ struct Pixel {
 
 using Pixels = std::vector<Pixel>;
 
+struct PixelView {
+    std::span<const Pixel> data;
+    u32 width;
+    u32 height;
+};
+
 struct Raw {};
 
 using ImageData = std::variant<Pixels, Raw>;

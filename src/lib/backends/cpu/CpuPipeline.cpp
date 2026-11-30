@@ -4,6 +4,7 @@
 #include <kcore/Profiler.hh>
 
 #include "operations/CpuExposure.hh"
+#include "operations/CpuGaussianBlur.hh"
 
 namespace grain {
 
@@ -27,7 +28,9 @@ void CpuPipeline::addOperation(const ImageOperation& operation) {
     std::visit(
         kc::Overloader{
             [&](const OpExposure& op) { addOperation<CpuExposure>(op); },
-            [&](const OpGaussianBlur& op) {},
+            [&](const OpGaussianBlur& op) {
+                addOperation<CpuGaussianBlur>(op);
+            },
         },
         operation
     );

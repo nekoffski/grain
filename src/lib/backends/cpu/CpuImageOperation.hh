@@ -2,6 +2,7 @@
 
 #include "base/Base.hh"
 #include "core/domain/Image.hh"
+#include "core/domain/ImageOperation.hh"
 
 namespace grain {
 

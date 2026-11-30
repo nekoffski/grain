@@ -17,7 +17,7 @@ struct OpExposure : OperationBase<ImageDataFormat::rgb> {
 };
 
 struct OpGaussianBlur : OperationBase<ImageDataFormat::rgb> {
-    f32 radius;
+    f32 sigma;
 };
 
 using ImageOperation = std::variant<OpExposure, OpGaussianBlur>;

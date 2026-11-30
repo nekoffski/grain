@@ -28,6 +28,7 @@ int main() {
     CpuPipeline pipeline{settings};
 
     pipeline.addOperation(OpExposure{.ev = 2.7f});
+    pipeline.addOperation(OpGaussianBlur{.sigma = 2.0f});
 
     auto outputImage = pipeline.process(image);
 
