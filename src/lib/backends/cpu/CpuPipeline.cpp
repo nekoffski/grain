@@ -5,6 +5,7 @@
 
 #include "operations/CpuExposure.hh"
 #include "operations/CpuGaussianBlur.hh"
+#include "operations/CpuToneMap.hh"
 
 namespace grain {
 
@@ -31,6 +32,7 @@ void CpuPipeline::addOperation(const ImageOperation& operation) {
             [&](const OpGaussianBlur& op) {
                 addOperation<CpuGaussianBlur>(op);
             },
+            [&](const OpToneMap& op) { addOperation<CpuToneMap>(op); }
         },
         operation
     );

@@ -10,7 +10,6 @@
 
 using namespace grain;
 
-
 int main() {
     log::init();
     KCORE_PROFILE_REGISTER_THREAD();
@@ -28,7 +27,9 @@ int main() {
     CpuPipeline::Settings settings;
     CpuPipeline pipeline{settings};
 
-    pipeline.addOperations(OpExposure{.ev = 2.7f});
+    pipeline.addOperations(
+        OpExposure{.ev = 2.7f}, OpToneMap{.highlightKnee = 0.7f}
+    );
 
     auto outputImage = pipeline.process(image);
 

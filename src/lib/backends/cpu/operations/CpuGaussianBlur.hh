@@ -1,7 +1,7 @@
 #pragma once
 
 #include "backends/cpu/CpuImageOperation.hh"
-#include "core/domain/Kernel.hh"
+#include "core/domain/cv/Kernel.hh"
 
 namespace grain {
 

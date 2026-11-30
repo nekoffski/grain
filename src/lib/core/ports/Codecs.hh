@@ -3,7 +3,7 @@
 #include <span>
 
 #include "base/Base.hh"
-#include "core/domain/Image.hh"
+#include "core/domain/cv/Image.hh"
 
 namespace grain {
 

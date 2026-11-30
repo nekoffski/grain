@@ -35,9 +35,10 @@ Result<std::vector<Byte>> TurboJpegEncoder::encode(
         );
     }
 
-    if (image.width == 0 || image.height == 0 || image.width > INT_MAX ||
-        image.height > INT_MAX ||
-        image.data.size() != static_cast<u64>(image.width) * image.height) {
+    const auto& [w, h] = image.shape;
+
+    if (w == 0 || h == 0 || w > INT_MAX || h > INT_MAX || h > INT_MAX ||
+        image.data.size() != static_cast<u64>(w) * h) {
         return Error::unexpected(
             kc::ErrorCode::invalidArgument,
             "Invalid image dimensions or pixel data"
@@ -77,9 +78,9 @@ Result<std::vector<Byte>> TurboJpegEncoder::encode(
     size_t outputSize = 0;
 
     const int status = tj3Compress8(
-        encoder.get(), rgb.data(), static_cast<int>(image.width),
+        encoder.get(), rgb.data(), static_cast<int>(image.shape.w),
         0,  // Packed RGB, default row stride
-        static_cast<int>(image.height), TJPF_RGB, &output, &outputSize
+        static_cast<int>(image.shape.h), TJPF_RGB, &output, &outputSize
     );
 
     std::unique_ptr<unsigned char, decltype(&tj3Free)> jpeg(output, &tj3Free);

@@ -4,7 +4,7 @@
 #include <vector>
 
 #include "CpuImageOperation.hh"
-#include "core/domain/Pipeline.hh"
+#include "core/domain/cv/Pipeline.hh"
 
 namespace grain {
 

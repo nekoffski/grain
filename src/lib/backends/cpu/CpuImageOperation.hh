@@ -1,8 +1,8 @@
 #pragma once
 
 #include "base/Base.hh"
-#include "core/domain/Image.hh"
-#include "core/domain/ImageOperation.hh"
+#include "core/domain/cv/Image.hh"
+#include "core/domain/cv/ImageOperation.hh"
 
 namespace grain {
 

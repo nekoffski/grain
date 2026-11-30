@@ -2,11 +2,12 @@
 
 #include "Image.hh"
 #include "base/Base.hh"
+#include "core/domain/math/Types.hh"
 
 namespace grain {
 
 struct Kernel {
-    static Kernel gaussian(u32 width, u32 height, f32 sigma);
+    static Kernel gaussian(const Size2<u32>& shape, f32 sigma);
     static Kernel gaussian(f32 sigma);
 
     u32 width;
@@ -16,7 +17,7 @@ struct Kernel {
 
 class KernelHelper : public kc::StaticClass {
    public:
-    static Pixels convolve2D(PixelView pixels, const Kernel& kernel);
+    static Image convolve2D(const Image& image, const Kernel& kernel);
 };
 
 }  // namespace grain
