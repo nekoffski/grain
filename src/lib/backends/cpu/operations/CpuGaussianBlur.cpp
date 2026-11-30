@@ -7,15 +7,13 @@ CpuGaussianBlur::CpuGaussianBlur(const OpGaussianBlur& op)
 
 Image CpuGaussianBlur::process(const Image& input) const {
     PixelView pixels{
-        .data = std::get<Pixels>(input.data),
-        .width = input.width,
-        .height = input.height
+        .data = input.data, .width = input.width, .height = input.height
     };
 
     return Image{
         .width = input.width,
         .height = input.height,
-        .format = input.format,
+        .encoding = input.encoding,
         .data = KernelHelper::convolve2D(pixels, m_gaussianKernel)
     };
 }

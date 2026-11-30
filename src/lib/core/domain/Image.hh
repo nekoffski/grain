@@ -6,7 +6,7 @@
 
 namespace grain {
 
-enum class ImageDataFormat { raw, rgb, srgb };
+enum class ImageEncoding { rgb, srgb };
 
 struct Pixel {
     f32 r;
@@ -24,13 +24,11 @@ struct PixelView {
 
 struct Raw {};
 
-using ImageData = std::variant<Pixels, Raw>;
-
 struct Image {
     u32 width;
     u32 height;
-    ImageDataFormat format;
-    ImageData data;
+    ImageEncoding encoding;
+    Pixels data;
 };
 
 class ImageDecoder : public kc::NonCopyable, public kc::NonMovable {

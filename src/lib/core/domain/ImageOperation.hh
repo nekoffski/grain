@@ -7,16 +7,16 @@
 
 namespace grain {
 
-template <ImageDataFormat Format>
+template <ImageEncoding Encoding>
 struct OperationBase {
-    static constexpr ImageDataFormat requiredFormat() { return Format; }
+    static constexpr ImageEncoding requiredEncoding() { return Encoding; }
 };
 
-struct OpExposure : OperationBase<ImageDataFormat::rgb> {
+struct OpExposure : OperationBase<ImageEncoding::rgb> {
     f32 ev;
 };
 
-struct OpGaussianBlur : OperationBase<ImageDataFormat::rgb> {
+struct OpGaussianBlur : OperationBase<ImageEncoding::rgb> {
     f32 sigma;
 };
 

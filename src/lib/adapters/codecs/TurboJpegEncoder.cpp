@@ -35,27 +35,19 @@ Result<std::vector<Byte>> TurboJpegEncoder::encode(
         );
     }
 
-    auto pixels = std::get_if<Pixels>(&image.data);
-
-    if (not pixels) {
-        return Error::unexpected(
-            kc::ErrorCode::invalidArgument, "Expected valid image pixels"
-        );
-    }
-
     if (image.width == 0 || image.height == 0 || image.width > INT_MAX ||
         image.height > INT_MAX ||
-        pixels->size() != static_cast<u64>(image.width) * image.height) {
+        image.data.size() != static_cast<u64>(image.width) * image.height) {
         return Error::unexpected(
             kc::ErrorCode::invalidArgument,
             "Invalid image dimensions or pixel data"
         );
     }
 
-    std::vector<Byte> rgb(pixels->size() * 3);
+    std::vector<Byte> rgb(image.data.size() * 3);
 
-    for (u64 i = 0; i < pixels->size(); ++i) {
-        const auto& pixel = (*pixels)[i];
+    for (u64 i = 0; i < image.data.size(); ++i) {
+        const auto& pixel = image.data[i];
 
         rgb[i * 3 + 0] = toByte(pixel.r);
         rgb[i * 3 + 1] = toByte(pixel.g);

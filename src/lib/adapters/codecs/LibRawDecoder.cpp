@@ -62,7 +62,7 @@ Result<Image> extractImage(LibRaw& raw) {
     return Image{
         .width = result->width,
         .height = result->height,
-        .format = ImageDataFormat::rgb,
+        .encoding = ImageEncoding::rgb,
         .data = std::move(pixels),
     };
 }
